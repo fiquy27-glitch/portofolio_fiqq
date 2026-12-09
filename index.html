@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fadhilah Afiq Pratama — How to Train Your Dragon Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#080c14',
+                        cardbg: '#111827',
+                        accent: '#10B981',
+                        accentglow: '#34D399',
+                        gold: '#F59E0B',
+                        lightbg: '#F0F4F8',
+                        lightcard: '#FFFFFF',
+                        berkblue: '#0284C7'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-cinematic { font-family: 'Cinzel', serif; }
+
+        .cinema-overlay {
+            background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, rgba(8,12,20,0.96) 80%);
+        }
+        .daylight-overlay {
+            background: radial-gradient(circle, rgba(2,132,199,0.12) 0%, rgba(240,244,248,0.95) 80%);
+        }
+
+        @keyframes dragonFly {
+            0% { transform: translate(-200px, 120px) scale(0.4) rotate(-5deg); opacity: 0; }
+            30% { opacity: 0.9; }
+            70% { opacity: 0.9; }
+            100% { transform: translate(110vw, -120px) scale(1.1) rotate(5deg); opacity: 0; }
+        }
+
+        @keyframes pulseEye {
+            0%, 100% { opacity: 0.3; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        .animate-dragon-fly {
+            animation: dragonFly 3.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .animate-eye-glow {
+            animation: pulseEye 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-lightbg dark:bg-darkbg text-gray-800 dark:text-gray-100 antialiased selection:bg-accent selection:text-white overflow-x-hidden transition-colors duration-500">
+
+    <!-- INTRO ANIMATION SCREEN -->
+    <div id="intro-screen" class="fixed inset-0 z-[100] bg-darkbg flex flex-col items-center justify-center overflow-hidden transition-opacity duration-1000">
+        <div class="absolute inset-0 cinema-overlay pointer-events-none"></div>
+
+        <div class="absolute z-10 pointer-events-none animate-dragon-fly">
+            <div class="relative flex items-center justify-center">
+                <i class="fa-solid fa-dragon text-accent text-7xl md:text-9xl filter drop-shadow-[0_0_35px_rgba(16,185,129,0.9)]"></i>
+                <div class="absolute w-3 h-3 bg-accentglow rounded-full blur-[2px] top-4 left-6 animate-eye-glow"></div>
+            </div>
+        </div>
+
+        <div class="relative z-20 text-center space-y-4 px-6 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 border border-accent/30 text-accent text-xs font-bold uppercase tracking-widest animate-pulse">
+                <i class="fa-solid fa-dragon"></i> Night Fury Cinematic Experience
+            </div>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white font-cinematic leading-tight tracking-wider">
+                "THIS IS FIQ."
+            </h2>
+            <p class="text-gray-400 text-sm md:text-base font-light tracking-wide max-w-md mx-auto">
+                Memuat Portofolio Sinematik Fadhilah Afiq Pratama...
+            </p>
+        </div>
+
+        <button id="skip-intro" type="button" class="absolute bottom-8 right-8 z-30 px-5 py-2 rounded-full bg-neutral-900/80 border border-cyan-900/60 text-xs text-gray-400 hover:text-white hover:border-accent transition tracking-widest uppercase">
+            Lewati <i class="fa-solid fa-forward ml-1"></i>
+        </button>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-darkbg/85 backdrop-blur-xl border-b border-sky-200 dark:border-cyan-950 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#home" class="text-xl md:text-2xl font-extrabold tracking-widest text-slate-900 dark:text-white uppercase font-cinematic flex items-center gap-2">
+                <i class="fa-solid fa-dragon text-berkblue dark:text-accent"></i> AFIQ<span class="text-berkblue dark:text-accent">.</span>
+            </a>
+
+            <div class="flex items-center gap-4">
+                <nav class="hidden lg:flex items-center space-x-5 text-xs font-semibold text-slate-700 dark:text-gray-300 uppercase tracking-widest">
+                    <a href="#home" class="hover:text-berkblue dark:hover:text-accent transition">Beranda</a>
+                    <a href="#about" class="hover:text-berkblue dark:hover:text-accent transition">Tentang</a>
+                    <a href="#skills" class="hover:text-berkblue dark:hover:text-accent transition">Keahlian</a>
+                    <a href="#projects" class="hover:text-berkblue dark:hover:text-accent transition">Karya</a>
+                    <a href="minigame.html" class="text-gold hover:opacity-80 transition font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-gamepad"></i> Flight Game
+                    </a>
+                    <a href="design-game.html" class="text-berkblue dark:text-accent hover:opacity-80 transition font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-paintbrush"></i> Design Game
+                    </a>
+                    <a href="#contact" class="px-5 py-2 rounded-full bg-gradient-to-r from-berkblue to-sky-400 dark:from-accent dark:to-accentglow text-white dark:text-darkbg font-extrabold hover:opacity-90 transition shadow-lg shadow-sky-500/20 dark:shadow-accent/25">Hubungi Saya</a>
+                </nav>
+
+                <!-- MODE TOGGLE SWITCHER -->
+                <button id="theme-toggle" type="button" class="px-3.5 py-2 rounded-full border border-sky-300 dark:border-cyan-900 bg-sky-50 dark:bg-cardbg text-berkblue dark:text-accent hover:scale-105 transition duration-300 flex items-center gap-2 text-xs font-bold uppercase tracking-wider" title="Ganti Mode Tema HTTYD">
+                    <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                    <span id="theme-text" class="hidden sm:inline">Night Fury</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" type="button" aria-label="Menu Navigasi" class="lg:hidden text-2xl text-slate-700 dark:text-gray-300 focus:outline-none ml-2">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-cardbg border-b border-sky-200 dark:border-cyan-950 px-6 py-4 space-y-3 uppercase text-sm tracking-wider">
+            <a href="#home" class="block text-slate-700 dark:text-gray-300 hover:text-berkblue dark:hover:text-accent">Beranda</a>
+            <a href="#about" class="block text-slate-700 dark:text-gray-300 hover:text-berkblue dark:hover:text-accent">Tentang</a>
+            <a href="#skills" class="block text-slate-700 dark:text-gray-300 hover:text-berkblue dark:hover:text-accent">Keahlian</a>
+            <a href="#projects" class="block text-slate-700 dark:text-gray-300 hover:text-berkblue dark:hover:text-accent">Karya</a>
+            <a href="minigame.html" class="block text-gold font-bold"><i class="fa-solid fa-gamepad mr-1.5"></i> Mini Game Terbang</a>
+            <a href="design-game.html" class="block text-berkblue dark:text-accent font-bold"><i class="fa-solid fa-paintbrush mr-1.5"></i> Mini Game Desain Gambar</a>
+            <a href="#contact" class="block text-berkblue dark:text-accent font-semibold">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 px-6 overflow-hidden cinema-overlay transition-all duration-500">
+        <div class="absolute inset-0 z-0 opacity-15 dark:opacity-25 pointer-events-none mix-blend-luminosity">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=1600" alt="Cinematic Sky" class="w-full h-full object-cover">
+        </div>
+
+        <div class="absolute -top-40 -left-40 w-[500px] h-[500px] bg-sky-400/20 dark:bg-accent/20 rounded-full blur-[140px] pointer-events-none"></div>
+        <div class="absolute top-1/2 -right-40 w-[500px] h-[500px] bg-sky-600/10 dark:bg-cyan-900/30 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto text-center z-10 space-y-8 relative">
+            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-sky-100/80 dark:bg-neutral-900/90 border border-sky-300 dark:border-cyan-900/50 text-xs tracking-widest uppercase text-sky-900 dark:text-gray-300 shadow-inner">
+                <i class="fa-solid fa-dragon text-berkblue dark:text-accent"></i> Berk Island &amp; Night Fury Flight Craft
+            </span>
+            <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight uppercase font-cinematic">
+                Fadhilah Afiq Pratama
+            </h1>
+            <p class="max-w-2xl mx-auto text-slate-600 dark:text-gray-400 text-lg md:text-xl font-light leading-relaxed">
+                Kreator &amp; Developer yang menghadirkan narasi visual dramatis, estetika modern, dan presisi teknis tingkat tinggi.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+                <a href="#projects" id="btn-explore" class="w-full sm:w-auto px-7 py-4 rounded-full bg-gradient-to-r from-berkblue to-sky-400 dark:from-accent dark:to-accentglow text-white dark:text-darkbg font-extrabold hover:opacity-90 transition shadow-xl shadow-sky-500/25 dark:shadow-accent/30 text-center tracking-wider uppercase text-sm flex items-center justify-center gap-2 group">
+                    Eksplorasi Karya <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="minigame.html" class="w-full sm:w-auto px-7 py-4 rounded-full bg-amber-500/10 border border-gold/60 text-amber-600 dark:text-gold font-bold hover:bg-gold hover:text-darkbg transition text-center tracking-wider uppercase text-sm flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-gamepad"></i> Flight Mini Game
+                </a>
+                <a href="design-game.html" class="w-full sm:w-auto px-7 py-4 rounded-full bg-emerald-500/10 border border-accent/60 text-berkblue dark:text-accent font-bold hover:bg-accent hover:text-darkbg transition text-center tracking-wider uppercase text-sm flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-paintbrush"></i> Design Mini Game
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 bg-sky-50/50 dark:bg-neutral-950/80 border-t border-b border-sky-200 dark:border-cyan-950 px-6 relative overflow-hidden transition-colors duration-500">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-14 relative z-10">
+            <div class="w-full md:w-1/2">
+                <div class="relative rounded-2xl overflow-hidden border border-sky-200 dark:border-cyan-900/50 p-2 bg-white dark:bg-cardbg shadow-2xl group">
+                    <img src="fex.jpeg" alt="Fadhilah Afiq Pratama" class="w-full h-[480px] rounded-xl object-cover object-center filter brightness-95 contrast-105 group-hover:scale-105 group-hover:brightness-100 transition duration-700">
+
+                    <div class="absolute bottom-5 left-5 bg-white/90 dark:bg-darkbg/90 border border-sky-300 dark:border-cyan-900/50 px-4 py-2.5 rounded-lg backdrop-blur-md flex items-center gap-3 shadow-lg">
+                        <i class="fa-solid fa-shield-halved text-berkblue dark:text-accent"></i>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-slate-900 dark:text-white">Director's Cut</span>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 space-y-6">
+                <h2 class="text-berkblue dark:text-accent text-sm font-bold tracking-widest uppercase">TENTANG SAYA</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white font-cinematic leading-snug">Menghidupkan Ide Melalui Lensa &amp; Teknologi</h3>
+                <p class="text-slate-600 dark:text-gray-400 leading-relaxed font-light">
+                    Halo, perkenalkan nama saya <strong class="text-slate-900 dark:text-white">Fadhilah Afiq Pratama</strong>, bisa di panggil <strong class="text-slate-900 dark:text-white">Afiq</strong>. Saya adalah seorang kreator dan developer yang memiliki ketertarikan mendalam pada perpaduan seni visual cinematis dan rekayasa perangkat lunak modern.
+                </p>
+                <p class="text-slate-600 dark:text-gray-400 leading-relaxed font-light">
+                    Saat ini, saya menempuh pendidikan di SMK MA'ARIF 1 NANGGULAN, di mana saya terus mengasah kemampuan teknis maupun kreatif saya dalam bidang penyuntingan video, pengelolaan sistem, serta pengembangan digital. Saya selalu berkomitmen untuk menghadirkan karya dengan komposisi visual yang kuat, detail yang presisi, serta eksekusi fungsional yang optimal.
+                </p>
+
+                <div class="relative rounded-xl overflow-hidden border border-sky-200 dark:border-cyan-900/40 bg-white dark:bg-cardbg p-3 flex items-center gap-4 group shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&q=80&w=300" alt="Toothless Touch Aesthetic" class="w-20 h-20 object-cover rounded-lg group-hover:scale-105 transition duration-500">
+                    <div>
+                        <h4 class="text-slate-900 dark:text-white font-bold text-sm font-cinematic">Night Fury Flight Aesthetics</h4>
+                        <p class="text-xs text-slate-500 dark:text-gray-400">Kecepatan, ketepatan visual siluman, dan semangat petualangan naga tanpa batas.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div class="p-5 bg-white dark:bg-cardbg border border-sky-200 dark:border-cyan-900/50 rounded-xl shadow-sm">
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white font-cinematic">Detail Precision</h4>
+                        <p class="text-xs text-slate-500 dark:text-gray-400 mt-1">Komposisi visual &amp; struktur kode presisi tinggi.</p>
+                    </div>
+                    <div class="p-5 bg-white dark:bg-cardbg border border-sky-200 dark:border-cyan-900/50 rounded-xl shadow-sm">
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white font-cinematic">Cinematic Mood</h4>
+                        <p class="text-xs text-slate-500 dark:text-gray-400 mt-1">Sentuhan estetika atmosferik dan dramatis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <h2 class="text-berkblue dark:text-accent text-sm font-bold tracking-widest uppercase">KEAHLIAN UTAMA</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white font-cinematic">Spesifikasi &amp; Kemampuan</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white dark:bg-cardbg border border-sky-200 dark:border-cyan-900/50 p-8 rounded-2xl space-y-5 hover:border-berkblue dark:hover:border-accent/40 transition duration-300 shadow-sm">
+                <div class="w-14 h-14 bg-sky-100 dark:bg-accent/10 border border-sky-300 dark:border-accent/30 rounded-xl flex items-center justify-center text-berkblue dark:text-accent text-2xl">
+                    <i class="fa-solid fa-video"></i>
+                </div>
+                <h4 class="text-slate-900 dark:text-white font-bold text-xl font-cinematic">Visual &amp; Video Editing</h4>
+                <p class="text-slate-600 dark:text-gray-400 text-sm leading-relaxed font-light">Pengolahan aset visual, pemotongan ritmis, perbaikan pencahayaan cinematic, dan penyelarasan format aspek rasio media.</p>
+            </div>
+            <div class="bg-white dark:bg-cardbg border border-sky-200 dark:border-cyan-900/50 p-8 rounded-2xl space-y-5 hover:border-berkblue dark:hover:border-accent/40 transition duration-300 shadow-sm">
+                <div class="w-14 h-14 bg-sky-100 dark:bg-accent/10 border border-sky-300 dark:border-accent/30 rounded-xl flex items-center justify-center text-berkblue dark:text-accent text-2xl">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+                <h4 class="text-slate-900 dark:text-white font-bold text-xl font-cinematic">Mobile Editing Mastery</h4>
+                <p class="text-slate-600 dark:text-gray-400 text-sm leading-relaxed font-light">Keahlian menyunting video, transisi sinematik, efek visual, dan optimasi konten kreatif secara profesional langsung dari handphone.</p>
+            </div>
+            <div class="bg-white dark:bg-cardbg border border-sky-200 dark:border-cyan-900/50 p-8 rounded-2xl space-y-5 hover:border-berkblue dark:hover:border-accent/40 transition duration-300 shadow-sm">
+                <div class="w-14 h-14 bg-sky-100 dark:bg-accent/10 border border-sky-300 dark:border-accent/30 rounded-xl flex items-center justify-center text-berkblue dark:text-accent text-2xl">
+                    <i class="fa-solid fa-server"></i>
+                </div>
+                <h4 class="text-slate-900 dark:text-white font-bold text-xl font-cinematic">System &amp; Architecture</h4>
+                <p class="text-slate-600 dark:text-gray-400 text-sm leading-relaxed font-light">Pengelolaan server Linux, optimasi lingkungan web hosting, serta penyesuaian konfigurasi infrastruktur digital.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO / PROJECTS SECTION -->
+    <section id="projects" class="py-24 px-6 max-w-7xl mx-auto border-t border-sky-200 dark:border-cyan-950">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14">
+            <div>
+                <h2 class="text-berkblue dark:text-accent text-sm font-bold tracking-widest uppercase mb-2">GALERI KARYA</h2>
+                <p class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white font-cinematic">Proyek Pilihan Afiq</p>
+            </div>
+            <p class="text-slate-600 dark:text-gray-400 max-w-md mt-4 md:mt-0 text-sm font-light">
+                Kumpulan hasil karya yang menggabungkan estetika tampilan kelas atas dengan performa eksekusi yang optimal.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Project 1 -->
+            <div class="group relative rounded-2xl overflow-hidden bg-white dark:bg-cardbg border border-sky-200 dark:border-cyan-900/50 flex flex-col justify-between p-5 hover:border-sky-400 dark:hover:border-neutral-700 transition duration-500 shadow-sm">
+                <div class="relative aspect-video rounded-xl overflow-hidden mb-4 bg-slate-900">
+                    <iframe class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                            src="https://www.youtube.com/embed/sUpC92mKa0k?autoplay=1&mute=1&loop=1&playlist=sUpC92mKa0k&controls=0&modestbranding=1&enablejsapi=1"
+                            title="YouTube video player"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                    </iframe>
+                    <span class="absolute top-3 right-3 bg-berkblue dark:bg-accent text-white dark:text-darkbg font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider z-10 pointer-events-none">Showcase</span>
+                </div>
+                <div class="space-y-3">
+                    <span class="text-xs text-gold font-semibold uppercase tracking-wider"><i class="fa-solid fa-film mr-1"></i> Motion &amp; Visual</span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white font-cinematic">Cinematic Video Project</h3>
+                    <p class="text-slate-600 dark:text-gray-400 text-sm font-light">Penyuntingan video atmosferik dengan gradasi warna dramatis dan perataan rasio layar modern.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-sky-100 dark:border-cyan-950">
+                        <span class="text-xs text-slate-400 dark:text-gray-500 font-mono">Editing • Color Grading</span>
+                        <a href="https://youtu.be/sUpC92mKa0k" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-sky-100 dark:bg-accent/20 border border-sky-300 dark:border-accent/40 text-berkblue dark:text-accent font-semibold text-sm hover:bg-berkblue hover:text-white dark:hover:bg-accent dark:hover:text-darkbg transition">Lihat Karya</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="group relative rounded-2xl overflow-hidden bg-white dark:bg-cardbg border border-sky-200 dark:border-cyan-900/50 flex flex-col justify-between p-5 hover:border-sky-400 dark:hover:border-neutral-700 transition duration-500 shadow-sm">
+                <div class="relative aspect-video rounded-xl overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=800" alt="CapCut Editor Project" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                </div>
+                <div class="space-y-3">
+                    <span class="text-xs text-gold font-semibold uppercase tracking-wider"><i class="fa-solid fa-scissors mr-1"></i> Video Production</span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white font-cinematic">Editor by CapCut</h3>
+                    <p class="text-slate-600 dark:text-gray-400 text-sm font-light">Pengeditan video kreatif, transisi dinamis, serta efek visual sinematik menggunakan platform CapCut.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-sky-100 dark:border-cyan-950">
+                        <span class="text-xs text-slate-400 dark:text-gray-500 font-mono">CapCut • Transition • FX</span>
+                        <a href="#contact" class="px-4 py-2 rounded-xl bg-sky-100 dark:bg-accent/20 border border-sky-300 dark:border-accent/40 text-berkblue dark:text-accent font-semibold text-sm hover:bg-berkblue hover:text-white dark:hover:bg-accent dark:hover:text-darkbg transition">Lihat Karya</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="group relative rounded-2xl overflow-hidden bg-white dark:bg-cardbg border border-sky-200 dark:border-cyan-900/50 flex flex-col justify-between p-5 hover:border-sky-400 dark:hover:border-neutral-700 transition duration-500 shadow-sm">
+                <div class="relative aspect-video rounded-xl overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&q=80&w=800" alt="Redmi 10 2022 Hardware Project" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                </div>
+                <div class="space-y-3">
+                    <span class="text-xs text-gold font-semibold uppercase tracking-wider"><i class="fa-solid fa-mobile-screen-button mr-1"></i> Mobile Hardware</span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white font-cinematic">Redmi 10 2022</h3>
+                    <p class="text-slate-600 dark:text-gray-400 text-sm font-light">Pengujian kapasitas perangkat seluler, stabilitas aplikasi, serta optimasi performa harian pada sistem Redmi 10 2022.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-sky-100 dark:border-cyan-950">
+                        <span class="text-xs text-slate-400 dark:text-gray-500 font-mono">Android • Hardware Test</span>
+                        <a href="#contact" class="px-4 py-2 rounded-xl bg-sky-100 dark:bg-accent/20 border border-sky-300 dark:border-accent/40 text-berkblue dark:text-accent font-semibold text-sm hover:bg-berkblue hover:text-white dark:hover:bg-accent dark:hover:text-darkbg transition">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: Web Mini Game Terbang -->
+            <div class="group relative rounded-2xl overflow-hidden bg-white dark:bg-cardbg border-2 border-gold/60 flex flex-col justify-between p-5 hover:border-gold transition duration-500 shadow-xl">
+                <div class="relative aspect-video rounded-xl bg-gradient-to-br from-darkbg via-slate-900 to-emerald-950 border border-gold/30 flex flex-col items-center justify-center p-6 mb-4 overflow-hidden">
+                    <i class="fa-solid fa-dragon text-gold text-5xl mb-2 filter drop-shadow-[0_0_20px_rgba(245,158,11,0.8)] group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-cinematic tracking-widest text-white uppercase font-bold">Night Fury Flight</span>
+                    <span class="absolute top-3 right-3 bg-gold text-darkbg font-black text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider">Web Kedua</span>
+                </div>
+                <div class="space-y-3">
+                    <span class="text-xs text-gold font-semibold uppercase tracking-wider"><i class="fa-solid fa-gamepad mr-1"></i> Action Mini Game</span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white font-cinematic">Night Fury: Sky Defender</h3>
+                    <p class="text-slate-600 dark:text-gray-400 text-sm font-light">Terbangkan Night Fury melewati tebing Berk dan hancurkan kristal dengan Plasma Blast.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-sky-100 dark:border-cyan-950">
+                        <span class="text-xs text-slate-400 dark:text-gray-500 font-mono">Canvas • Web Audio</span>
+                        <a href="minigame.html" class="px-4 py-2 rounded-xl bg-gold text-darkbg font-extrabold text-sm hover:opacity-90 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-play"></i> Mainkan
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5: Web Mini Game Desain Gambar -->
+            <div class="group relative rounded-2xl overflow-hidden bg-white dark:bg-cardbg border-2 border-accent/60 flex flex-col justify-between p-5 hover:border-accent transition duration-500 shadow-xl md:col-span-2">
+                <div class="flex flex-col md:flex-row items-center gap-6 h-full">
+                    <div class="w-full md:w-2/5 aspect-video rounded-xl bg-gradient-to-br from-darkbg via-slate-900 to-cyan-950 border border-accent/30 flex flex-col items-center justify-center p-6 relative overflow-hidden">
+                        <i class="fa-solid fa-paintbrush text-accent text-5xl mb-2 filter drop-shadow-[0_0_20px_rgba(16,185,129,0.8)] group-hover:scale-110 transition-transform"></i>
+                        <span class="text-xs font-cinematic tracking-widest text-white uppercase font-bold">Design Studio</span>
+                        <span class="absolute top-3 right-3 bg-accent text-darkbg font-black text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider">Web Ketiga</span>
+                    </div>
+                    <div class="w-full md:w-3/5 space-y-3">
+                        <span class="text-xs text-berkblue dark:text-accent font-semibold uppercase tracking-wider"><i class="fa-solid fa-palette mr-1"></i> Creative Mini Game</span>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white font-cinematic">Night Fury: Design Studio</h3>
+                        <p class="text-slate-600 dark:text-gray-400 text-sm font-light leading-relaxed">
+                            Mini game desain gambar interaktif bertema Berk &amp; Night Fury. Selesaikan tantangan ilustrasi berbatas waktu, kumpulkan skor desain, dan unduh karyamu dalam format PNG.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-sky-100 dark:border-cyan-950">
+                            <span class="text-xs text-slate-400 dark:text-gray-500 font-mono">Canvas Paint • Challenge Timer • Export PNG</span>
+                            <a href="design-game.html" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-berkblue to-sky-400 dark:from-accent dark:to-accentglow text-white dark:text-darkbg font-extrabold text-sm hover:opacity-90 transition shadow-lg flex items-center gap-2">
+                                <i class="fa-solid fa-paintbrush"></i> Buka Design Game
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER SPESIAL HOW TO TRAIN YOUR DRAGON (2010) -->
+    <section class="max-w-7xl mx-auto px-6 mb-20">
+        <div class="relative rounded-3xl overflow-hidden border border-sky-200 dark:border-cyan-900/50 bg-white dark:bg-cardbg h-72 md:h-96 flex items-center justify-center p-8 text-center group shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&q=80&w=1600" alt="Toothless Touch HTTYD Scene" class="absolute inset-0 w-full h-full object-cover opacity-60 dark:opacity-50 group-hover:scale-105 transition duration-700 filter brightness-90">
+            <div class="absolute inset-0 bg-gradient-to-t from-sky-100/90 via-sky-50/40 to-transparent dark:from-darkbg dark:via-darkbg/50 dark:to-transparent"></div>
+            <div class="relative z-10 space-y-4 max-w-2xl">
+                <span class="px-4 py-1.5 rounded-full bg-sky-200/80 dark:bg-accent/20 border border-berkblue dark:border-accent text-berkblue dark:text-accent text-xs font-bold uppercase tracking-widest inline-block">
+                    <i class="fa-solid fa-dragon mr-1"></i> HTTYD 2010 Cinematic World
+                </span>
+                <h4 class="text-2xl md:text-4xl font-extrabold text-slate-900 dark:text-white font-cinematic leading-snug">"This is Berk. It's Twelve Days North of Hopeless, and a Few Degrees South of Freezing to Death."</h4>
+                <p class="text-slate-700 dark:text-gray-300 text-sm font-light">Menggabungkan imajinasi petualangan naga sinematik dengan eksekusi kode modern yang presisi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 px-6 max-w-4xl mx-auto text-center space-y-8 bg-white dark:bg-cardbg border border-sky-200 dark:border-cyan-900/50 rounded-3xl mb-24 shadow-2xl relative overflow-hidden transition-colors duration-500">
+        <div class="absolute -top-24 -left-24 w-48 h-48 bg-sky-400/10 dark:bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+        <h2 class="text-berkblue dark:text-accent text-sm font-bold tracking-widest uppercase">KOLABORASI &amp; KONTAK</h2>
+        <h3 class="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white font-cinematic">Mari Buat Karya Hebat Bersama</h3>
+        <p class="text-slate-600 dark:text-gray-400 max-w-xl mx-auto font-light leading-relaxed">Hubungi Afiq untuk diskusi proyek digital, eksekusi visual, maupun konsultasi pengembangan teknologi.</p>
+        <div class="pt-4 flex flex-wrap justify-center gap-4">
+            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full bg-gradient-to-r from-berkblue to-sky-400 dark:from-accent dark:to-accentglow text-white dark:text-darkbg font-extrabold hover:opacity-90 transition shadow-xl shadow-sky-500/25 dark:shadow-accent/30 tracking-wider text-sm">
+                <i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp Afiq
+            </a>
+            <a href="https://www.instagram.com/fourrfixx?rpxt=MWYxNDh1dm50dGt1Zw==" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full bg-sky-50 dark:bg-neutral-950 border border-sky-200 dark:border-cyan-900/50 text-slate-700 dark:text-gray-300 font-semibold hover:bg-sky-100 dark:hover:bg-neutral-900 transition tracking-wider text-sm">
+                <i class="fa-brands fa-instagram mr-2"></i> Instagram Official
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 border-t border-sky-200 dark:border-cyan-950 text-center text-sm text-slate-500 dark:text-gray-600 transition-colors duration-500">
+        <p>&copy; 2026 Fadhilah Afiq Pratama. All rights reserved. Crafted with Night Fury Cinematic Elegance.</p>
+    </footer>
+
+    <!-- SCRIPT JAVASCRIPT -->
+    <script>
+        const html = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        const heroBg = document.getElementById('home');
+
+        function updateThemeUI(isDark) {
+            if (isDark) {
+                html.classList.add('dark');
+                themeIcon.className = "fa-solid fa-moon text-sm";
+                themeText.innerText = "Night Fury";
+                if (heroBg) {
+                    heroBg.classList.remove('daylight-overlay');
+                    heroBg.classList.add('cinema-overlay');
+                }
+            } else {
+                html.classList.remove('dark');
+                themeIcon.className = "fa-solid fa-sun text-sm text-amber-500";
+                themeText.innerText = "Daylight Berk";
+                if (heroBg) {
+                    heroBg.classList.remove('cinema-overlay');
+                    heroBg.classList.add('daylight-overlay');
+                }
+            }
+        }
+
+        let isDarkMode = true;
+        updateThemeUI(isDarkMode);
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                isDarkMode = !isDarkMode;
+                updateThemeUI(isDarkMode);
+            });
+        }
+
+        function playNightFuryRoar() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                if (ctx.state === 'suspended') {
+                    ctx.resume();
+                }
+
+                const now = ctx.currentTime;
+
+                const subOsc = ctx.createOscillator();
+                const subGain = ctx.createGain();
+                subOsc.type = 'sawtooth';
+                subOsc.frequency.setValueAtTime(140, now);
+                subOsc.frequency.exponentialRampToValueAtTime(45, now + 1.2);
+
+                subGain.gain.setValueAtTime(0.01, now);
+                subGain.gain.linearRampToValueAtTime(0.6, now + 0.3);
+                subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.6);
+
+                const screamOsc = ctx.createOscillator();
+                const screamGain = ctx.createGain();
+                screamOsc.type = 'sine';
+                screamOsc.frequency.setValueAtTime(300, now);
+                screamOsc.frequency.exponentialRampToValueAtTime(1100, now + 0.4);
+                screamOsc.frequency.exponentialRampToValueAtTime(180, now + 1.3);
+
+                screamGain.gain.setValueAtTime(0.01, now);
+                screamGain.gain.linearRampToValueAtTime(0.35, now + 0.35);
+                screamGain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+
+                const bufferSize = ctx.sampleRate * 0.6;
+                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = ctx.createBufferSource();
+                noise.buffer = noiseBuffer;
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(900, now + 0.9);
+                filter.frequency.exponentialRampToValueAtTime(120, now + 1.5);
+
+                const noiseGain = ctx.createGain();
+                noiseGain.gain.setValueAtTime(0.001, now);
+                noiseGain.gain.setValueAtTime(0.45, now + 0.95);
+                noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
+
+                subOsc.connect(subGain);
+                subGain.connect(ctx.destination);
+
+                screamOsc.connect(screamGain);
+                screamGain.connect(ctx.destination);
+
+                noise.connect(filter);
+                filter.connect(noiseGain);
+                noiseGain.connect(ctx.destination);
+
+                subOsc.start(now);
+                subOsc.stop(now + 1.65);
+
+                screamOsc.start(now);
+                screamOsc.stop(now + 1.4);
+
+                noise.start(now + 0.95);
+                noise.stop(now + 1.55);
+
+                setTimeout(() => {
+                    ctx.close().catch(() => {});
+                }, 1800);
+            } catch (e) {
+                console.warn('Audio tidak didukung:', e);
+            }
+        }
+
+        const exploreBtn = document.getElementById('btn-explore');
+        if (exploreBtn) {
+            exploreBtn.addEventListener('click', () => {
+                playNightFuryRoar();
+            });
+        }
+
+        const introScreen = document.getElementById('intro-screen');
+        const skipIntroBtn = document.getElementById('skip-intro');
+
+        function closeIntro() {
+            if (!introScreen || introScreen.classList.contains('hidden')) return;
+            introScreen.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                introScreen.classList.add('hidden');
+            }, 1000);
+        }
+
+        if (skipIntroBtn) {
+            skipIntroBtn.addEventListener('click', () => {
+                playNightFuryRoar();
+                closeIntro();
+            });
+        }
+
+        setTimeout(closeIntro, 3800);
+
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

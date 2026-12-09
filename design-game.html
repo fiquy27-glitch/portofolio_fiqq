@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Night Fury Studio — Mini Game Desain Gambar | Fadhilah Afiq Pratama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#080c14',
+                        cardbg: '#111827',
+                        accent: '#10B981',
+                        accentglow: '#34D399',
+                        gold: '#F59E0B',
+                        berkblue: '#0284C7'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cinzel:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            touch-action: none;
+        }
+        .font-cinematic { font-family: 'Cinzel', serif; }
+        #drawCanvas {
+            background-color: #0b1220;
+            cursor: crosshair;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-gray-100 min-h-screen flex flex-col justify-between selection:bg-accent selection:text-darkbg overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <header class="bg-darkbg/90 backdrop-blur-xl border-b border-cyan-950 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-paintbrush text-accent text-lg md:text-xl"></i>
+                <span class="font-cinematic font-extrabold tracking-wider text-white text-xs sm:text-sm md:text-lg">
+                    NIGHT FURY <span class="text-accent">DESIGN GAME</span>
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <a href="minigame.html" class="px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-cardbg border border-amber-500/40 text-[11px] md:text-xs font-bold uppercase tracking-wider text-gold hover:bg-gold hover:text-darkbg transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-gamepad"></i> <span class="hidden sm:inline">Flight Game</span>
+                </a>
+                <a href="index.html" class="px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-cardbg border border-cyan-900/70 text-[11px] md:text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white hover:border-accent transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-left text-accent"></i> <span class="hidden sm:inline">Portofolio</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-5 space-y-4">
+        <!-- Challenge & Score Header -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-cardbg/90 border border-cyan-900/50 rounded-2xl p-4 shadow-lg">
+            <div class="md:col-span-2 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-accent/15 border border-accent/40 flex items-center justify-center text-accent text-xl shrink-0">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] uppercase tracking-widest text-gray-400">Tantangan Desain Saat Ini</p>
+                    <h1 id="challenge-title" class="text-base md:text-lg font-extrabold text-white font-cinematic">
+                        Night Fury &amp; Plasma Orb
+                    </h1>
+                    <p id="challenge-hint" class="text-xs text-gray-400">
+                        Gambar siluet naga gelap dengan cahaya hijau neon (#10B981).
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex md:flex-col items-center md:items-end justify-between md:justify-center border-t md:border-t-0 md:border-l border-cyan-900/40 pt-2 md:pt-0 md:px-3">
+                <span class="text-[11px] uppercase tracking-widest text-gray-400">Sisa Waktu</span>
+                <span id="timer-display" class="text-xl font-extrabold font-cinematic text-gold">45s</span>
+            </div>
+
+            <div class="flex md:flex-col items-center md:items-end justify-between md:justify-center border-t md:border-t-0 md:border-l border-cyan-900/40 pt-2 md:pt-0 md:px-3">
+                <span class="text-[11px] uppercase tracking-widest text-gray-400">Skor Desain</span>
+                <span id="design-score" class="text-xl font-extrabold font-cinematic text-accent">0</span>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="bg-cardbg/90 border border-cyan-900/50 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Color Palette -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs text-gray-400 uppercase tracking-wider mr-1">Warna:</span>
+                <button type="button" data-color="#10B981" class="color-btn w-7 h-7 rounded-full bg-[#10B981] ring-2 ring-white scale-110 transition" title="Neon Night Fury"></button>
+                <button type="button" data-color="#34D399" class="color-btn w-7 h-7 rounded-full bg-[#34D399] hover:scale-110 transition" title="Plasma Glow"></button>
+                <button type="button" data-color="#F59E0B" class="color-btn w-7 h-7 rounded-full bg-[#F59E0B] hover:scale-110 transition" title="Viking Fire"></button>
+                <button type="button" data-color="#0284C7" class="color-btn w-7 h-7 rounded-full bg-[#0284C7] hover:scale-110 transition" title="Berk Sky"></button>
+                <button type="button" data-color="#EF4444" class="color-btn w-7 h-7 rounded-full bg-[#EF4444] hover:scale-110 transition" title="Red Tail Fin"></button>
+                <button type="button" data-color="#FFFFFF" class="color-btn w-7 h-7 rounded-full bg-white hover:scale-110 transition" title="Moonlight"></button>
+                <button type="button" data-color="#0F172A" class="color-btn w-7 h-7 rounded-full bg-[#0F172A] border border-gray-600 hover:scale-110 transition" title="Shadow"></button>
+                <input id="custom-color" type="color" value="#10B981" class="w-8 h-7 rounded bg-transparent border border-cyan-800 cursor-pointer" title="Pilih Warna Bebas">
+            </div>
+
+            <!-- Brush Size & Tools -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <label class="text-xs text-gray-400 flex items-center gap-1.5 bg-darkbg px-3 py-1.5 rounded-xl border border-cyan-950">
+                    <span>Ukuran</span>
+                    <input id="brush-size" type="range" min="2" max="36" value="7" class="accent-emerald-400 w-20 cursor-pointer">
+                    <span id="brush-size-label" class="font-mono text-accent w-6 text-right">7px</span>
+                </label>
+
+                <button id="tool-brush" type="button" class="px-3 py-1.5 rounded-xl bg-accent text-darkbg font-bold text-xs flex items-center gap-1.5" title="Kuas">
+                    <i class="fa-solid fa-pen"></i> Kuas
+                </button>
+                <button id="tool-eraser" type="button" class="px-3 py-1.5 rounded-xl bg-darkbg border border-cyan-900/60 text-gray-300 hover:border-accent font-semibold text-xs flex items-center gap-1.5" title="Penghapus">
+                    <i class="fa-solid fa-eraser"></i> Hapus
+                </button>
+                <button id="tool-undo" type="button" class="px-3 py-1.5 rounded-xl bg-darkbg border border-cyan-900/60 text-gray-300 hover:border-accent font-semibold text-xs flex items-center gap-1.5" title="Urungkan">
+                    <i class="fa-solid fa-rotate-left"></i> Undo
+                </button>
+                <button id="tool-clear" type="button" class="px-3 py-1.5 rounded-xl bg-darkbg border border-red-500/40 text-red-400 hover:bg-red-500/10 font-semibold text-xs flex items-center gap-1.5" title="Bersihkan Canvas">
+                    <i class="fa-solid fa-trash"></i> Bersihkan
+                </button>
+            </div>
+        </div>
+
+        <!-- Drawing Canvas -->
+        <div class="relative rounded-2xl overflow-hidden border-2 border-cyan-900/70 shadow-[0_0_45px_rgba(16,185,129,0.12)]">
+            <canvas id="drawCanvas" width="960" height="440" class="w-full h-[300px] sm:h-[380px] md:h-[440px] block"></canvas>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button id="btn-submit-design" type="button" class="px-6 py-3 rounded-full bg-gradient-to-r from-accent to-accentglow text-darkbg font-extrabold uppercase tracking-wider text-xs md:text-sm hover:opacity-90 transition shadow-lg shadow-accent/25 flex items-center gap-2">
+                    <i class="fa-solid fa-check-circle"></i> Selesaikan &amp; Nilai Desain
+                </button>
+                <button id="btn-new-challenge" type="button" class="px-5 py-3 rounded-full bg-cardbg border border-amber-500/50 text-gold font-bold uppercase tracking-wider text-xs md:text-sm hover:bg-gold hover:text-darkbg transition flex items-center gap-2">
+                    <i class="fa-solid fa-shuffle"></i> Tema Baru
+                </button>
+            </div>
+
+            <button id="btn-download" type="button" class="px-5 py-3 rounded-full bg-cardbg border border-cyan-800 text-gray-200 hover:border-accent font-bold uppercase tracking-wider text-xs md:text-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-download text-accent"></i> Unduh PNG
+            </button>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="feedback-box" class="hidden rounded-2xl bg-cardbg border border-accent/50 p-4 text-sm text-gray-200 flex items-center justify-between gap-4">
+            <p id="feedback-text"></p>
+            <button id="close-feedback" type="button" class="text-xs uppercase tracking-wider text-accent font-bold hover:underline">Tutup</button>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-5 border-t border-cyan-950 text-center text-xs text-gray-500">
+        &copy; 2026 Fadhilah Afiq Pratama — Night Fury Design Mini Game.
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('drawCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const challenges = [
+            {
+                title: 'Night Fury & Plasma Orb',
+                hint: 'Gambar sayap/siluet naga gelap dan bola plasma hijau neon.',
+                targetColors: ['#10B981', '#34D399', '#0F172A'],
+                bonus: 120
+            },
+            {
+                title: 'Api Naga Berk (Viking Fire)',
+                hint: 'Kombinasikan warna emas/api (#F59E0B) dengan langit biru Berk (#0284C7).',
+                targetColors: ['#F59E0B', '#0284C7', '#EF4444'],
+                bonus: 130
+            },
+            {
+                title: 'Sirip Ekor Merah Toothless',
+                hint: 'Buat desain bertema gelap (#0F172A) dengan aksen merah (#EF4444) dan hijau (#10B981).',
+                targetColors: ['#0F172A', '#EF4444', '#10B981'],
+                bonus: 140
+            },
+            {
+                title: 'Langit Malam Bulan Purnama',
+                hint: 'Gunakan warna biru malam/laut (#0284C7) dan cahaya putih (#FFFFFF).',
+                targetColors: ['#0284C7', '#FFFFFF', '#34D399'],
+                bonus: 110
+            }
+        ];
+
+        let currentChallenge = challenges[0];
+        let isDrawing = false;
+        let currentColor = '#10B981';
+        let brushSize = 7;
+        let isEraser = false;
+        let usedColors = new Set([currentColor]);
+        let strokeCount = 0;
+        let history = [];
+
+        let designScore = parseInt(localStorage.getItem('nightfury_design_score') || '0', 10);
+        let timeLeft = 45;
+        let timerInterval = null;
+
+        const challengeTitleEl = document.getElementById('challenge-title');
+        const challengeHintEl = document.getElementById('challenge-hint');
+        const timerDisplayEl = document.getElementById('timer-display');
+        const designScoreEl = document.getElementById('design-score');
+        const brushSizeInput = document.getElementById('brush-size');
+        const brushSizeLabel = document.getElementById('brush-size-label');
+        const customColorInput = document.getElementById('custom-color');
+        const toolBrushBtn = document.getElementById('tool-brush');
+        const toolEraserBtn = document.getElementById('tool-eraser');
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackText = document.getElementById('feedback-text');
+
+        designScoreEl.textContent = designScore;
+
+        function initCanvasBackground() {
+            ctx.fillStyle = '#0b1220';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            history = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
+        }
+
+        function saveHistory() {
+            if (history.length > 20) history.shift();
+            history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 45;
+            timerDisplayEl.textContent = timeLeft + 's';
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerDisplayEl.textContent = Math.max(0, timeLeft) + 's';
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    evaluateDesign(true);
+                }
+            }, 1000);
+        }
+
+        function setChallenge(index) {
+            currentChallenge = challenges[index % challenges.length];
+            challengeTitleEl.textContent = currentChallenge.title;
+            challengeHintEl.textContent = currentChallenge.hint;
+            usedColors = new Set([currentColor]);
+            strokeCount = 0;
+            initCanvasBackground();
+            startTimer();
+        }
+
+        function getCanvasCoords(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
+            };
+        }
+
+        function startDraw(e) {
+            isDrawing = true;
+            strokeCount++;
+            const pos = getCanvasCoords(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = brushSize;
+
+            if (isEraser) {
+                ctx.strokeStyle = '#0b1220';
+            } else {
+                ctx.strokeStyle = currentColor;
+                usedColors.add(currentColor.toUpperCase());
+            }
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function moveDraw(e) {
+            if (!isDrawing) return;
+            const pos = getCanvasCoords(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function endDraw() {
+            if (!isDrawing) return;
+            isDrawing = false;
+            ctx.closePath();
+            saveHistory();
+        }
+
+        function setActiveColor(color) {
+            currentColor = color;
+            isEraser = false;
+            customColorInput.value = color;
+            toolBrushBtn.className = 'px-3 py-1.5 rounded-xl bg-accent text-darkbg font-bold text-xs flex items-center gap-1.5';
+            toolEraserBtn.className = 'px-3 py-1.5 rounded-xl bg-darkbg border border-cyan-900/60 text-gray-300 hover:border-accent font-semibold text-xs flex items-center gap-1.5';
+
+            document.querySelectorAll('.color-btn').forEach(btn => {
+                if (btn.dataset.color.toLowerCase() === color.toLowerCase()) {
+                    btn.classList.add('ring-2', 'ring-white', 'scale-110');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-white', 'scale-110');
+                }
+            });
+        }
+
+        function evaluateDesign(isTimeout = false) {
+            if (strokeCount < 2) {
+                feedbackText.innerHTML = 'Gambar terlebih dahulu di atas canvas sebelum menilai desain.';
+                feedbackBox.classList.remove('hidden');
+                return;
+            }
+
+            const matchedColors = currentChallenge.targetColors.filter(c =>
+                Array.from(usedColors).some(u => u.toLowerCase() === c.toLowerCase())
+            ).length;
+
+            const complexityPoints = Math.min(80, strokeCount * 12);
+            const colorPoints = matchedColors * 35;
+            const speedBonus = isTimeout ? 0 : Math.max(0, timeLeft * 2);
+            const earned = complexityPoints + colorPoints + speedBonus;
+
+            designScore += earned;
+            designScoreEl.textContent = designScore;
+            localStorage.setItem('nightfury_design_score', String(designScore));
+
+            feedbackText.innerHTML = `
+                <strong class="text-accent">+${earned} Poin</strong> untuk desain <strong>${currentChallenge.title}</strong>!
+                (Kecocokan warna tema: <strong>${matchedColors}/${currentChallenge.targetColors.length}</strong> • Goresan: <strong>${strokeCount}</strong>)
+            `;
+            feedbackBox.classList.remove('hidden');
+
+            const nextIdx = (challenges.indexOf(currentChallenge) + 1) % challenges.length;
+            setChallenge(nextIdx);
+        }
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', moveDraw);
+        window.addEventListener('mouseup', endDraw);
+
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDraw(e); }, { passive: false });
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); moveDraw(e); }, { passive: false });
+        window.addEventListener('touchend', endDraw);
+
+        document.querySelectorAll('.color-btn').forEach(btn => {
+            btn.addEventListener('click', () => setActiveColor(btn.dataset.color));
+        });
+
+        customColorInput.addEventListener('input', (e) => setActiveColor(e.target.value));
+
+        brushSizeInput.addEventListener('input', (e) => {
+            brushSize = parseInt(e.target.value, 10);
+            brushSizeLabel.textContent = brushSize + 'px';
+        });
+
+        toolBrushBtn.addEventListener('click', () => setActiveColor(currentColor));
+
+        toolEraserBtn.addEventListener('click', () => {
+            isEraser = true;
+            toolEraserBtn.className = 'px-3 py-1.5 rounded-xl bg-gold text-darkbg font-bold text-xs flex items-center gap-1.5';
+            toolBrushBtn.className = 'px-3 py-1.5 rounded-xl bg-darkbg border border-cyan-900/60 text-gray-300 hover:border-accent font-semibold text-xs flex items-center gap-1.5';
+        });
+
+        document.getElementById('tool-undo').addEventListener('click', () => {
+            if (history.length > 1) {
+                history.pop();
+                ctx.putImageData(history[history.length - 1], 0, 0);
+            }
+        });
+
+        document.getElementById('tool-clear').addEventListener('click', () => {
+            initCanvasBackground();
+            strokeCount = 0;
+        });
+
+        document.getElementById('btn-submit-design').addEventListener('click', () => evaluateDesign(false));
+
+        document.getElementById('btn-new-challenge').addEventListener('click', () => {
+            const nextIdx = (challenges.indexOf(currentChallenge) + 1) % challenges.length;
+            setChallenge(nextIdx);
+        });
+
+        document.getElementById('btn-download').addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = `nightfury-design-${Date.now()}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+
+        document.getElementById('close-feedback').addEventListener('click', () => {
+            feedbackBox.classList.add('hidden');
+        });
+
+        setChallenge(0);
+    </script>
+</body>
+</html>
